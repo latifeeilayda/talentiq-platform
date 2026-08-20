@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="820" viewBox="0 0 1440 820" role="img" aria-labelledby="title desc">
+  <title id="title">TalentIQ recruiter dashboard preview</title>
+  <desc id="desc">A dark navigation sidebar beside a light recruitment intelligence dashboard with metrics, charts, and candidate rankings.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#eef4f6"/><stop offset="1" stop-color="#f8fafb"/></linearGradient>
+    <linearGradient id="side" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#0b1728"/><stop offset="1" stop-color="#101f33"/></linearGradient>
+    <linearGradient id="teal" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#35d0ba"/><stop offset="1" stop-color="#16a68f"/></linearGradient>
+    <filter id="shadow" x="-30%" y="-30%" width="160%" height="180%"><feDropShadow dx="0" dy="12" stdDeviation="14" flood-color="#0b1728" flood-opacity=".09"/></filter>
+    <pattern id="grid" width="54" height="54" patternUnits="userSpaceOnUse"><path d="M54 0H0v54" fill="none" stroke="#fff" stroke-opacity=".025"/></pattern>
+  </defs>
+  <rect width="1440" height="820" rx="28" fill="url(#bg)"/>
+  <rect width="260" height="820" rx="28" fill="url(#side)"/>
+  <rect width="260" height="820" rx="28" fill="url(#grid)"/>
+  <rect x="232" width="28" height="820" fill="#101f33"/>
+  <circle cx="70" cy="80" r="24" fill="url(#teal)"/>
+  <path d="M55 68h30v8H74v23h-8V76H55z" fill="#0b1728"/>
+  <text x="104" y="80" fill="#fff" font-family="Arial, sans-serif" font-size="22" font-weight="800">Talent<tspan fill="#35d0ba">IQ</tspan></text>
+  <text x="104" y="98" fill="#778399" font-family="Arial, sans-serif" font-size="8" font-weight="700" letter-spacing="2">PEOPLE INTELLIGENCE</text>
+  <text x="34" y="159" fill="#66748a" font-family="Arial, sans-serif" font-size="9" font-weight="700" letter-spacing="2">WORKSPACE</text>
+  <rect x="18" y="174" width="224" height="48" rx="12" fill="#35d0ba" fill-opacity=".1"/>
+  <rect x="18" y="174" width="3" height="48" rx="2" fill="#35d0ba"/>
+  <g font-family="Arial, sans-serif" font-size="12" font-weight="700">
+    <circle cx="46" cy="198" r="8" fill="none" stroke="#35d0ba" stroke-width="2"/><path d="M42 199l3 3 5-7" fill="none" stroke="#35d0ba" stroke-width="1.5"/>
+    <text x="66" y="202" fill="#35d0ba">Overview</text>
+    <rect x="38" y="244" width="16" height="14" rx="3" fill="none" stroke="#7f8b9c" stroke-width="1.5"/><path d="M42 244v-4h8v4" fill="none" stroke="#7f8b9c" stroke-width="1.5"/><text x="66" y="256" fill="#a3adbb">Job posts</text>
+    <path d="M38 300h16M38 306h11M38 312h14" stroke="#7f8b9c" stroke-width="2" stroke-linecap="round"/><text x="66" y="309" fill="#a3adbb">Hiring pipeline</text>
+    <circle cx="46" cy="360" r="6" fill="none" stroke="#7f8b9c" stroke-width="1.5"/><path d="M36 375c1-7 5-10 10-10s9 3 10 10" fill="none" stroke="#7f8b9c" stroke-width="1.5"/><text x="66" y="366" fill="#a3adbb">Talent pool</text>
+  </g>
+  <rect x="18" y="724" width="224" height="76" rx="16" fill="#fff" fill-opacity=".05" stroke="#fff" stroke-opacity=".08"/>
+  <rect x="34" y="742" width="40" height="40" rx="12" fill="#35d0ba" fill-opacity=".15"/>
+  <text x="54" y="767" text-anchor="middle" fill="#35d0ba" font-family="Arial" font-size="11" font-weight="800">DR</text>
+  <text x="88" y="758" fill="#fff" font-family="Arial" font-size="11" font-weight="700">Demo Recruiter</text>
+  <text x="88" y="776" fill="#778399" font-family="Arial" font-size="9">Recruiter</text>
+
+  <rect x="260" y="0" width="1180" height="82" fill="#fff" fill-opacity=".94"/>
+  <line x1="260" y1="82" x2="1440" y2="82" stroke="#dfe6eb"/>
+  <text x="300" y="33" fill="#94a0af" font-family="Arial" font-size="9" font-weight="700" letter-spacing="1.5">TALENT WORKSPACE</text>
+  <text x="300" y="58" fill="#0b1728" font-family="Arial" font-size="17" font-weight="800">Overview</text>
+  <rect x="1254" y="26" width="150" height="31" rx="16" fill="#fff" stroke="#dfe6eb"/>
+  <circle cx="1272" cy="41.5" r="4" fill="#22c58b"/><text x="1283" y="45" fill="#64748b" font-family="Arial" font-size="9" font-weight="700">LIVE DEMO DATA</text>
+
+  <text x="300" y="126" fill="#16a68f" font-family="Arial" font-size="9" font-weight="800" letter-spacing="1.7">RECRUITMENT INTELLIGENCE</text>
+  <text x="300" y="168" fill="#0b1728" font-family="Arial" font-size="34" font-weight="800">Good to see you, Demo.</text>
+  <text x="300" y="194" fill="#748194" font-family="Arial" font-size="12">A clear view of jobs, candidate fit, and every step in your hiring pipeline.</text>
+  <rect x="1263" y="142" width="141" height="42" rx="12" fill="#fff" stroke="#dbe3e9"/><text x="1290" y="168" fill="#0b1728" font-family="Arial" font-size="11" font-weight="700">Manage jobs  ↗</text>
+
+  <g filter="url(#shadow)">
+    <rect x="300" y="226" width="256" height="148" rx="22" fill="#fff" stroke="#e1e8ed"/><rect x="580" y="226" width="256" height="148" rx="22" fill="#fff" stroke="#e1e8ed"/><rect x="860" y="226" width="256" height="148" rx="22" fill="#fff" stroke="#e1e8ed"/><rect x="1140" y="226" width="264" height="148" rx="22" fill="#fff" stroke="#e1e8ed"/>
+  </g>
+  <g font-family="Arial">
+    <rect x="322" y="248" width="38" height="38" rx="11" fill="#35d0ba" fill-opacity=".13"/><path d="M331 264h20v13h-20zM336 264v-4h10v4" fill="none" stroke="#16a68f" stroke-width="1.7"/>
+    <text x="322" y="325" fill="#0b1728" font-size="29" font-weight="800">3</text><text x="322" y="347" fill="#425166" font-size="11" font-weight="700">Active jobs</text><text x="322" y="363" fill="#a1acb9" font-size="9">Published opportunities</text>
+    <rect x="602" y="248" width="38" height="38" rx="11" fill="#38bdf8" fill-opacity=".13"/><circle cx="621" cy="260" r="5" fill="none" stroke="#2196c7" stroke-width="1.6"/><path d="M612 278c1-7 4-10 9-10s8 3 9 10" fill="none" stroke="#2196c7" stroke-width="1.6"/>
+    <text x="602" y="325" fill="#0b1728" font-size="29" font-weight="800">12</text><text x="602" y="347" fill="#425166" font-size="11" font-weight="700">Candidates</text><text x="602" y="363" fill="#a1acb9" font-size="9">Applications in your pipeline</text>
+    <rect x="882" y="248" width="38" height="38" rx="11" fill="#8b5cf6" fill-opacity=".13"/><path d="M892 267l7 7 12-16" fill="none" stroke="#7b4ae2" stroke-width="2"/>
+    <text x="882" y="325" fill="#0b1728" font-size="29" font-weight="800">4</text><text x="882" y="347" fill="#425166" font-size="11" font-weight="700">Shortlisted</text><text x="882" y="363" fill="#a1acb9" font-size="9">Priority candidates</text>
+    <rect x="1162" y="248" width="38" height="38" rx="11" fill="#f5b85b" fill-opacity=".18"/><circle cx="1181" cy="267" r="9" fill="none" stroke="#db9127" stroke-width="1.7"/><circle cx="1181" cy="267" r="3" fill="#db9127"/>
+    <text x="1162" y="325" fill="#0b1728" font-size="29" font-weight="800">78%</text><text x="1162" y="347" fill="#425166" font-size="11" font-weight="700">Average fit</text><text x="1162" y="363" fill="#a1acb9" font-size="9">Across all applicants</text>
+  </g>
+
+  <g filter="url(#shadow)"><rect x="300" y="400" width="688" height="340" rx="22" fill="#fff" stroke="#e1e8ed"/><rect x="1012" y="400" width="392" height="340" rx="22" fill="#fff" stroke="#e1e8ed"/></g>
+  <text x="326" y="430" fill="#16a68f" font-family="Arial" font-size="8" font-weight="800" letter-spacing="1.5">PIPELINE ANALYTICS</text><text x="326" y="454" fill="#0b1728" font-family="Arial" font-size="16" font-weight="800">Candidates by stage</text>
+  <g stroke="#e8edf1" stroke-width="1"><line x1="348" y1="670" x2="956" y2="670"/><line x1="348" y1="615" x2="956" y2="615"/><line x1="348" y1="560" x2="956" y2="560"/><line x1="348" y1="505" x2="956" y2="505"/></g>
+  <g fill="url(#teal)"><path d="M376 670v-112a8 8 0 018-8h36a8 8 0 018 8v112z"/><path d="M462 670v-68a8 8 0 018-8h36a8 8 0 018 8v68z"/><path d="M548 670v-145a8 8 0 018-8h36a8 8 0 018 8v145z"/><path d="M634 670v-91a8 8 0 018-8h36a8 8 0 018 8v91z"/><path d="M720 670v-45a8 8 0 018-8h36a8 8 0 018 8v45z"/><path d="M806 670v-30a8 8 0 018-8h36a8 8 0 018 8v30z"/><path d="M892 670v-30a8 8 0 018-8h36a8 8 0 018 8v30z"/></g>
+  <g fill="#8793a3" font-family="Arial" font-size="8" text-anchor="middle"><text x="402" y="693">APPLIED</text><text x="488" y="693">SCREENING</text><text x="574" y="693">SHORTLISTED</text><text x="660" y="693">INTERVIEW</text><text x="746" y="693">OFFER</text><text x="832" y="693">REJECTED</text><text x="918" y="693">HIRED</text></g>
+  <text x="1038" y="430" fill="#16a68f" font-family="Arial" font-size="8" font-weight="800" letter-spacing="1.5">STAGE MIX</text><text x="1038" y="454" fill="#0b1728" font-family="Arial" font-size="16" font-weight="800">Pipeline composition</text>
+  <circle cx="1208" cy="570" r="78" fill="none" stroke="#edf1f4" stroke-width="24"/><path d="M1208 492a78 78 0 0149 139" fill="none" stroke="#35d0ba" stroke-width="24" stroke-linecap="round"/><path d="M1257 631a78 78 0 01-96 5" fill="none" stroke="#8b5cf6" stroke-width="24" stroke-linecap="round"/><path d="M1159 636a78 78 0 01-25-72" fill="none" stroke="#f5b85b" stroke-width="24" stroke-linecap="round"/>
+  <text x="1208" y="571" text-anchor="middle" fill="#0b1728" font-family="Arial" font-size="28" font-weight="800">12</text><text x="1208" y="589" text-anchor="middle" fill="#96a1af" font-family="Arial" font-size="8" font-weight="700" letter-spacing="1">TOTAL</text>
+  <g font-family="Arial" font-size="9" fill="#667386"><circle cx="1051" cy="697" r="4" fill="#35d0ba"/><text x="1063" y="700">Shortlisted 4</text><circle cx="1177" cy="697" r="4" fill="#8b5cf6"/><text x="1189" y="700">Interview 3</text><circle cx="1289" cy="697" r="4" fill="#f5b85b"/><text x="1301" y="700">Other 5</text></g>
+</svg>

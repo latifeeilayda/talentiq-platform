@@ -1,0 +1,141 @@
+{
+  "info": {
+    "_postman_id": "6b329f2a-3cb4-4a0d-8ff1-9b34cc74c7a2",
+    "name": "TalentIQ API",
+    "description": "Ready-to-run requests for the TalentIQ recruitment intelligence platform. Run Recruiter Login or Candidate Login first; each stores the JWT in the collection token variable.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "auth": {
+    "type": "bearer",
+    "bearer": [{ "key": "token", "value": "{{token}}", "type": "string" }]
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:3000/api" },
+    { "key": "token", "value": "" },
+    { "key": "jobId", "value": "1" },
+    { "key": "applicationId", "value": "1" },
+    { "key": "candidateId", "value": "1" }
+  ],
+  "item": [
+    {
+      "name": "Authentication",
+      "item": [
+        {
+          "name": "Recruiter Login",
+          "event": [{ "listen": "test", "script": { "exec": ["pm.collectionVariables.set('token', pm.response.json().token);"] } }],
+          "request": {
+            "auth": { "type": "noauth" },
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"email\": \"recruiter@talentiq.dev\",\n  \"password\": \"Recruiter123!\"\n}" },
+            "url": "{{baseUrl}}/auth/login"
+          }
+        },
+        {
+          "name": "Candidate Login",
+          "event": [{ "listen": "test", "script": { "exec": ["pm.collectionVariables.set('token', pm.response.json().token);"] } }],
+          "request": {
+            "auth": { "type": "noauth" },
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"email\": \"candidate@talentiq.dev\",\n  \"password\": \"Candidate123!\"\n}" },
+            "url": "{{baseUrl}}/auth/login"
+          }
+        },
+        {
+          "name": "Register Candidate",
+          "request": {
+            "auth": { "type": "noauth" },
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"fullName\": \"New Candidate\",\n  \"email\": \"new.candidate@example.com\",\n  \"password\": \"Candidate123!\"\n}" },
+            "url": "{{baseUrl}}/auth/register"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Candidate Profile",
+      "item": [
+        { "name": "Get My Profile", "request": { "method": "GET", "url": "{{baseUrl}}/candidates/me" } },
+        {
+          "name": "Update My Profile",
+          "request": {
+            "method": "PUT",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"headline\": \"Java & IoT Security Researcher\",\n  \"summary\": \"Building secure, human-centered systems.\",\n  \"location\": \"Antalya\",\n  \"yearsExperience\": 3,\n  \"educationLevel\": \"Master's Degree\",\n  \"englishLevel\": \"Advanced\",\n  \"remotePreferred\": true,\n  \"skills\": [\"java\", \"spring boot\", \"react\", \"docker\"],\n  \"languages\": [\"Turkish\", \"English\"],\n  \"certifications\": []\n}" },
+            "url": "{{baseUrl}}/candidates/me"
+          }
+        },
+        {
+          "name": "Upload CV",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": { "mode": "formdata", "formdata": [{ "key": "file", "type": "file", "src": [] }] },
+            "url": "{{baseUrl}}/candidates/me/cv"
+          }
+        },
+        { "name": "List Candidate Pool (Recruiter)", "request": { "method": "GET", "url": "{{baseUrl}}/candidates" } }
+      ]
+    },
+    {
+      "name": "Jobs and Matching",
+      "item": [
+        { "name": "List Active Jobs", "request": { "method": "GET", "url": "{{baseUrl}}/jobs" } },
+        { "name": "Get Job", "request": { "method": "GET", "url": "{{baseUrl}}/jobs/{{jobId}}" } },
+        { "name": "Preview My Match", "request": { "method": "GET", "url": "{{baseUrl}}/matching/jobs/{{jobId}}/me" } },
+        {
+          "name": "Create Job (Recruiter)",
+          "event": [{ "listen": "test", "script": { "exec": ["if (pm.response.code === 201) pm.collectionVariables.set('jobId', pm.response.json().id);"] } }],
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"title\": \"Java Backend Developer\",\n  \"companyName\": \"Nova People Labs\",\n  \"description\": \"Build secure talent intelligence services.\",\n  \"location\": \"Istanbul\",\n  \"employmentType\": \"FULL_TIME\",\n  \"remoteAllowed\": true,\n  \"minYearsExperience\": 2,\n  \"minimumEducation\": \"Bachelor's Degree\",\n  \"requiredLanguage\": \"English\",\n  \"active\": true,\n  \"requiredSkills\": [\"java\", \"spring boot\", \"postgresql\"],\n  \"preferredSkills\": [\"docker\", \"react\"]\n}" },
+            "url": "{{baseUrl}}/jobs"
+          }
+        },
+        { "name": "My Jobs (Recruiter)", "request": { "method": "GET", "url": "{{baseUrl}}/jobs/mine" } },
+        { "name": "Ranked Candidates (Recruiter)", "request": { "method": "GET", "url": "{{baseUrl}}/matching/jobs/{{jobId}}/ranked-candidates" } }
+      ]
+    },
+    {
+      "name": "Applications",
+      "item": [
+        {
+          "name": "Apply to Job (Candidate)",
+          "event": [{ "listen": "test", "script": { "exec": ["if (pm.response.code === 201) pm.collectionVariables.set('applicationId', pm.response.json().id);"] } }],
+          "request": { "method": "POST", "url": "{{baseUrl}}/applications/jobs/{{jobId}}" }
+        },
+        { "name": "My Applications (Candidate)", "request": { "method": "GET", "url": "{{baseUrl}}/applications/me" } },
+        { "name": "Recruiter Pipeline", "request": { "method": "GET", "url": "{{baseUrl}}/applications/recruiter" } },
+        {
+          "name": "Update Status (Recruiter)",
+          "request": {
+            "method": "PATCH",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{ \"status\": \"SHORTLISTED\" }" },
+            "url": "{{baseUrl}}/applications/{{applicationId}}/status"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Assessment and Dashboard",
+      "item": [
+        { "name": "Assessment Questions", "request": { "method": "GET", "url": "{{baseUrl}}/assessments/questions" } },
+        {
+          "name": "Submit Assessment",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"answers\": [\n    {\"category\": \"problemSolving\", \"score\": 5},\n    {\"category\": \"teamwork\", \"score\": 4},\n    {\"category\": \"communication\", \"score\": 4},\n    {\"category\": \"adaptability\", \"score\": 5},\n    {\"category\": \"leadership\", \"score\": 4},\n    {\"category\": \"learningAgility\", \"score\": 5}\n  ]\n}" },
+            "url": "{{baseUrl}}/assessments/submit"
+          }
+        },
+        { "name": "My Assessment", "request": { "method": "GET", "url": "{{baseUrl}}/assessments/me" } },
+        { "name": "Dashboard Summary", "request": { "method": "GET", "url": "{{baseUrl}}/dashboard/summary" } }
+      ]
+    }
+  ]
+}

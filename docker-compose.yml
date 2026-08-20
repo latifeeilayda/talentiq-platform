@@ -1,0 +1,55 @@
+name: talentiq
+
+services:
+  database:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-talentiq}
+      POSTGRES_USER: ${POSTGRES_USER:-talentiq}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-talentiq}
+    volumes:
+      - talentiq-postgres:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-talentiq} -d ${POSTGRES_DB:-talentiq}"]
+      interval: 5s
+      timeout: 5s
+      retries: 12
+    restart: unless-stopped
+
+  backend:
+    build:
+      context: ./backend
+    environment:
+      DB_URL: jdbc:postgresql://database:5432/${POSTGRES_DB:-talentiq}
+      DB_USERNAME: ${POSTGRES_USER:-talentiq}
+      DB_PASSWORD: ${POSTGRES_PASSWORD:-talentiq}
+      JWT_SECRET: ${JWT_SECRET:-VGFsZW50SVEtRGV2ZWxvcG1lbnQtSldULVNlY3JldC1LZXktMjAyNi1DaGFuZ2UtTWU=}
+      CORS_ALLOWED_ORIGINS: http://localhost:${APP_PORT:-3000},http://localhost:5173
+      UPLOAD_DIR: /app/uploads
+      SEED_DATA: ${SEED_DATA:-true}
+    volumes:
+      - talentiq-uploads:/app/uploads
+    depends_on:
+      database:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "wget", "--quiet", "--tries=1", "--spider", "http://localhost:8080/actuator/health"]
+      interval: 10s
+      timeout: 5s
+      retries: 12
+      start_period: 20s
+    restart: unless-stopped
+
+  frontend:
+    build:
+      context: ./frontend
+    ports:
+      - "${APP_PORT:-3000}:80"
+    depends_on:
+      backend:
+        condition: service_healthy
+    restart: unless-stopped
+
+volumes:
+  talentiq-postgres:
+  talentiq-uploads:

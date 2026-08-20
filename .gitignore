@@ -1,0 +1,24 @@
+# IDE and OS
+.idea/
+.vscode/
+*.iml
+.DS_Store
+Thumbs.db
+
+# Secrets and local configuration
+.env
+!.env.example
+
+# Java
+backend/target/
+backend/uploads/
+*.log
+
+# Node
+frontend/node_modules/
+frontend/dist/
+frontend/.vite/
+
+# Runtime data
+uploads/
+data/
