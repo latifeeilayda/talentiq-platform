@@ -64,7 +64,7 @@ The platform deliberately uses explainable rules instead of a black-box hiring d
 ### Start
 
 ```bash
-git clone https://github.com/YOUR_USERNAME/talentiq-platform.git
+git clone https://github.com/latifeeilayda/talentiq-platform.git
 cd talentiq-platform
 docker compose up --build
 ```
@@ -83,6 +83,8 @@ Open the application at **http://localhost:3000**.
 | Web application | http://localhost:3000 |
 | Swagger UI (through the web container) | http://localhost:3000/swagger-ui/index.html |
 | Backend health | http://localhost:3000/actuator/health |
+
+> If port `3000` is already in use, create a `.env` file and set `APP_PORT=3003`. Then open the application at `http://localhost:3003`.
 
 To stop the project:
 
